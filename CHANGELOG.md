@@ -16,6 +16,10 @@
 - The reference for the behaviour approached was the [erik37](https://github.com/genkigenki/erik37) firmware for the
   SMK-37 (a sampled concert grand: velocity layers, dampers, pedals, string resonance). Nothing from it is used here:
   no sample, no code (it is MPL-2.0, its samples CC BY 3.0); the presets are synthesised by the VA engine only.
+- Tuned against the sound they aim at: the Salamander grand's C4 (three velocity layers, the samples the reference
+  firmware uses) was measured for its envelope and its partials, and the tables follow it: a strike of about 5 ms
+  (the recording's 10 % point is 14 ms), about 20 dB down in the first second, a strong 2nd partial with little
+  above it (the hammer strikes at a node), and the grand's prompt sound a little longer than the upright's.
 - `tests/piano_test.c` (in `tests/run_tests.sh`): the two sounds are measured, not just rendered: strike under
   100 ms, the body down to a quarter or less at 1 s, the 2nd..8th partials down to 60 % of the strike's, the level
   below 5 % a fifth of a second after the key is let go, a hard key louder and brighter (4th..10th partials), and

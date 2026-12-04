@@ -794,17 +794,22 @@ static const va_change_t DROPS[] = {
  * The character is a small upright: a shorter, boxier body and more hammer noise than the grand. */
 static const va_change_t PIANO[] = {
     {VA_P_OSC1_WAVE, WAVE_SAW}, {VA_P_OSC2_WAVE, WAVE_SAW}, {VA_P_OSC2_COARSE, SEMITONES(0)},
-    {VA_P_OSC2_FINE, 0.53f},                        /* +3 cents: the two strings of the unison */
-    {VA_P_MIX_OSC1, 0.86f}, {VA_P_MIX_OSC2, 0.62f}, {VA_P_MIX_SUB, 0.0f}, {VA_P_MIX_NOISE, 0.24f},
-    {VA_P_CUTOFF, 0.5f}, {VA_P_RESO, 0.12f}, {VA_P_KEYTRACK, 0.8f},
-    {VA_P_FENV_AMT, 0.7f},                          /* +29 semitones of brightness on the strike */
-    {VA_P_F_ATTACK, 0.0f}, {VA_P_F_DECAY, 0.64f}, {VA_P_F_SUSTAIN, 0.0f}, {VA_P_F_RELEASE, 0.4f},
-    {VA_P_A_ATTACK, 0.0f}, {VA_P_A_DECAY, 0.88f}, {VA_P_A_SUSTAIN, 0.0f}, {VA_P_A_RELEASE, 0.4f},
-    {VA_P_VEL_SENS, 0.55f}, {VA_P_VEL_FILTER, 0.45f}, {VA_P_DRIVE, 0.12f},
+    {VA_P_OSC2_FINE, 0.525f},                       /* +2.5 cents: the two strings of the unison */
+    {VA_P_MIX_OSC1, 0.86f}, {VA_P_MIX_OSC2, 0.55f}, {VA_P_MIX_SUB, 0.0f}, {VA_P_MIX_NOISE, 0.16f},
+    /* darker than a saw: the measured C4 of a real grand has a strong 1st and 2nd partial and little above
+     * (the hammer strikes the string at a node), so the low-pass sits low and the strike's envelope opens it
+     * only about two octaves */
+    {VA_P_CUTOFF, 0.46f}, {VA_P_RESO, 0.1f}, {VA_P_KEYTRACK, 0.85f},
+    {VA_P_FENV_AMT, 0.64f},                         /* +23 semitones of brightness on the strike */
+    {VA_P_F_ATTACK, 0.0f}, {VA_P_F_DECAY, 0.6f}, {VA_P_F_SUSTAIN, 0.0f}, {VA_P_F_RELEASE, 0.4f},
+    /* a strike of a few milliseconds, then the prompt sound of a real note: about 20 dB down in the first second
+     * (measured on the Salamander grand), which is what makes it read as struck rather than held */
+    {VA_P_A_ATTACK, 0.32f}, {VA_P_A_DECAY, 0.82f}, {VA_P_A_SUSTAIN, 0.0f}, {VA_P_A_RELEASE, 0.42f},
+    {VA_P_VEL_SENS, 0.55f}, {VA_P_VEL_FILTER, 0.4f}, {VA_P_DRIVE, 0.1f},
     /* harder keys: brighter (the filter envelope), and a small attack bump from the same envelope; the top notes
      * are a little quieter, as on a short keyboard; each note a hair off pitch */
     {VA_P_MOD1_SRC, MOD_SRC(VA_SRC_VELOCITY)}, {VA_P_MOD1_DST, MOD_DST(VA_DST_FENV)}, {VA_P_MOD1_AMT, MOD_AMT(0.32f)},
-    {VA_P_MOD2_SRC, MOD_SRC(VA_SRC_FENV)}, {VA_P_MOD2_DST, MOD_DST(VA_DST_LEVEL)}, {VA_P_MOD2_AMT, MOD_AMT(0.16f)},
+    {VA_P_MOD2_SRC, MOD_SRC(VA_SRC_FENV)}, {VA_P_MOD2_DST, MOD_DST(VA_DST_LEVEL)}, {VA_P_MOD2_AMT, MOD_AMT(0.14f)},
     {VA_P_MOD3_SRC, MOD_SRC(VA_SRC_KEY)}, {VA_P_MOD3_DST, MOD_DST(VA_DST_LEVEL)}, {VA_P_MOD3_AMT, MOD_AMT(-0.1f)},
     {VA_P_MOD4_SRC, MOD_SRC(VA_SRC_RANDOM)}, {VA_P_MOD4_DST, MOD_DST(VA_DST_PITCH)},
     {VA_P_MOD4_AMT, MOD_AMT(0.0006f)},              /* +-0.014 semitone (1.4 cents) per note */
@@ -816,15 +821,16 @@ static const va_change_t PIANO[] = {
  * soundboard, a very short delay the first reflection of the room. */
 static const va_change_t GRAND[] = {
     {VA_P_OSC1_WAVE, WAVE_SAW}, {VA_P_OSC2_WAVE, WAVE_SAW}, {VA_P_OSC2_COARSE, SEMITONES(0)},
-    {VA_P_OSC2_FINE, 0.542f},                       /* +4 cents */
-    {VA_P_MIX_OSC1, 0.85f}, {VA_P_MIX_OSC2, 0.66f}, {VA_P_MIX_SUB, 0.0f}, {VA_P_MIX_NOISE, 0.18f},
-    {VA_P_CUTOFF, 0.48f}, {VA_P_RESO, 0.08f}, {VA_P_KEYTRACK, 0.75f},
-    {VA_P_FENV_AMT, 0.75f},                         /* +36 semitones */
-    {VA_P_F_ATTACK, 0.0f}, {VA_P_F_DECAY, 0.72f}, {VA_P_F_SUSTAIN, 0.04f}, {VA_P_F_RELEASE, 0.45f},
-    {VA_P_A_ATTACK, 0.0f}, {VA_P_A_DECAY, 0.93f}, {VA_P_A_SUSTAIN, 0.0f}, {VA_P_A_RELEASE, 0.47f},
-    {VA_P_VEL_SENS, 0.5f}, {VA_P_VEL_FILTER, 0.5f}, {VA_P_DRIVE, 0.08f},
-    {VA_P_CHORUS_MODE, CHORUS_I}, {VA_P_CHORUS_MIX, 0.12f},
-    {VA_P_DELAY_TIME, 0.0f}, {VA_P_DELAY_FB, 0.2f}, {VA_P_DELAY_TONE, 0.35f}, {VA_P_DELAY_MIX, 0.12f},
+    {VA_P_OSC2_FINE, 0.537f},                       /* +3.7 cents: a wider unison than the upright */
+    {VA_P_MIX_OSC1, 0.85f}, {VA_P_MIX_OSC2, 0.6f}, {VA_P_MIX_SUB, 0.0f}, {VA_P_MIX_NOISE, 0.12f},
+    {VA_P_CUTOFF, 0.44f}, {VA_P_RESO, 0.07f}, {VA_P_KEYTRACK, 0.8f},
+    {VA_P_FENV_AMT, 0.66f},                          /* +29 semitones */
+    {VA_P_F_ATTACK, 0.0f}, {VA_P_F_DECAY, 0.66f}, {VA_P_F_SUSTAIN, 0.03f}, {VA_P_F_RELEASE, 0.45f},
+    /* a slightly softer strike and a prompt sound that lasts a little longer than the upright's */
+    {VA_P_A_ATTACK, 0.34f}, {VA_P_A_DECAY, 0.875f}, {VA_P_A_SUSTAIN, 0.0f}, {VA_P_A_RELEASE, 0.47f},
+    {VA_P_VEL_SENS, 0.5f}, {VA_P_VEL_FILTER, 0.45f}, {VA_P_DRIVE, 0.08f},
+    {VA_P_CHORUS_MODE, CHORUS_I}, {VA_P_CHORUS_MIX, 0.1f},
+    {VA_P_DELAY_TIME, 0.0f}, {VA_P_DELAY_FB, 0.2f}, {VA_P_DELAY_TONE, 0.35f}, {VA_P_DELAY_MIX, 0.1f},
     {VA_P_MOD1_SRC, MOD_SRC(VA_SRC_VELOCITY)}, {VA_P_MOD1_DST, MOD_DST(VA_DST_FENV)}, {VA_P_MOD1_AMT, MOD_AMT(0.4f)},
     {VA_P_MOD2_SRC, MOD_SRC(VA_SRC_FENV)}, {VA_P_MOD2_DST, MOD_DST(VA_DST_LEVEL)}, {VA_P_MOD2_AMT, MOD_AMT(0.12f)},
     {VA_P_MOD3_SRC, MOD_SRC(VA_SRC_KEY)}, {VA_P_MOD3_DST, MOD_DST(VA_DST_LEVEL)}, {VA_P_MOD3_AMT, MOD_AMT(-0.08f)},
