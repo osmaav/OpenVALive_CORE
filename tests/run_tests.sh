@@ -47,6 +47,16 @@ else
     fail "synth sounds"
 fi
 
+# 1d. The two pianos: strike, a body that dies with the key held, darkening partials, the damper at release,
+#     velocity, and the grand ringing longer than the upright (tests/piano_test.c)
+if $CC -std=c99 -O2 -Wall -Wextra -Wno-unused-parameter -o $B/piano_test tests/piano_test.c $CORE core/api/ols_synth.c -lm \
+   && out=$($B/piano_test); then
+    pass "$(echo "$out" | tail -n 1)"
+else
+    echo "$out"
+    fail "piano sounds"
+fi
+
 # 2. Simulator: full demo, no NaN, no clipping
 if make -s build/ols_sim >/dev/null 2>&1; then
     out=$(build/ols_sim demo $B/demo.wav)

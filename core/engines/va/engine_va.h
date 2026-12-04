@@ -191,6 +191,8 @@ typedef enum {
     VA_PRESET_FLUTE,
     VA_PRESET_BAGPIPE,
     VA_PRESET_DROPS,
+    VA_PRESET_PIANO,        /* added after 0.3, at the end (saves keep their numbers): upright and grand piano */
+    VA_PRESET_GRAND,
     VA_PRESET_COUNT
 } va_preset_t;
 

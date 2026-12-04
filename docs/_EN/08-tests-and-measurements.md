@@ -20,6 +20,7 @@ for the FM-1 tests. CI runs all of them on every push and pull request.
 | desktop app | builds and renders a WAV offline | 0 bad samples |
 | pitch | A440 rendered at 44.1 / 48 / 96 kHz, measured by FFT | ±2 cents (measured: < 0.1) |
 | aliasing | saw at 1760 Hz, energy outside the harmonics | < −25 dB (measured: −36) |
+| pianos | PIANO and GRAND: strike < 100 ms, the body dies while the key is held, the upper partials die first, the damper at release, a hard key louder and brighter, the grand rings longer than the upright (`tests/piano_test.c`) | every measurement |
 | FM-1 without libc | `app/ols_dsp.c` built with `-ffreestanding -nostdinc` | like the JieLi compiler |
 | fastmath = libm | demo computed with the FM-1's math and the PC's | > 40 dB difference (measured: 87) |
 | FM-1 app | the whole app in the fm1-base simulator: boot, chord, presets, MIDI, CC, save, reboot | 13 checks |

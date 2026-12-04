@@ -20,6 +20,7 @@ pour les tests FM-1. La CI les lance tous à chaque push et pull request.
 | application bureau | compile et rend un WAV hors ligne | 0 échantillon invalide |
 | justesse | La 440 rendu à 44,1 / 48 / 96 kHz, mesuré par FFT | ±2 cents (mesuré : < 0,1) |
 | aliasing | dent de scie à 1 760 Hz, énergie hors harmoniques | < −25 dB (mesuré : −36) |
+| pianos | PIANO et GRAND : attaque < 100 ms, le corps s'éteint pendant que la touche est tenue, les partiels aigus meurent en premier, l'étouffoir à la note lâchée, une touche forte plus forte et plus brillante, le queue plus longue que le droit (`tests/piano_test.c`) | chaque mesure |
 | FM-1 sans libc | `app/ols_dsp.c` compilé en `-ffreestanding -nostdinc` | comme le compilateur JieLi |
 | fastmath = libm | démo calculée avec les maths du FM-1 et celles du PC | > 40 dB d'écart (mesuré : 87) |
 | app FM-1 | l'app entière dans le simulateur fm1-base : boot, accord, presets, MIDI, CC, sauvegarde, redémarrage | 13 vérifications |

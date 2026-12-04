@@ -2,6 +2,31 @@
 
 # v0.3.0 — 27 November 2026 (with OpenVALive FM-1 and SMK-37 0.1.0)
 
+## 4 December 2026 — two pianos: PIANO (upright) and GRAND
+
+- Two VA presets, PIANO and GRAND, at the end of the preset list (their numbers come after DROPS, so saved live sets
+  and projects keep theirs). A piano with two oscillators and one filter is an approximation, not a sample: two saws
+  a few cents apart (the unison strings), a breath of noise (the hammer), a low-pass shut by the filter envelope in a
+  few hundred milliseconds (the strike's upper partials die first), and an amplifier that decays to nothing while
+  the key is held (no sustain), cut at once by the damper on release. Velocity makes it louder and brighter through
+  the modulation matrix (VELOCITY -> F.ENV), the filter envelope gives the attack a small bump (F.ENV -> LEVEL), the
+  top notes are a little quieter (KEY -> LEVEL) and every note lands a hair off pitch (RANDOM -> PITCH), as the
+  strings of a real piano are never exactly in tune. The GRAND has a longer, fuller body, less hammer noise, and a
+  little width and room (chorus I, a short delay); the PIANO is the boxier upright with more hammer noise.
+- The reference for the behaviour approached was the [erik37](https://github.com/genkigenki/erik37) firmware for the
+  SMK-37 (a sampled concert grand: velocity layers, dampers, pedals, string resonance). Nothing from it is used here:
+  no sample, no code (it is MPL-2.0, its samples CC BY 3.0); the presets are synthesised by the VA engine only.
+- Tuned against the sound they aim at: the Salamander grand's C4 (three velocity layers, the samples the reference
+  firmware uses) was measured for its envelope and its partials, and the tables follow it: a strike of about 5 ms
+  (the recording's 10 % point is 14 ms), about 20 dB down in the first second, a strong 2nd partial with little
+  above it (the hammer strikes at a node), and the grand's prompt sound a little longer than the upright's.
+- `tests/piano_test.c` (in `tests/run_tests.sh`): the two sounds are measured, not just rendered: strike under
+  100 ms, the body down to a quarter or less at 1 s, the 2nd..8th partials down to 60 % of the strike's, the level
+  below 5 % a fifth of a second after the key is let go, a hard key louder and brighter (4th..10th partials), and
+  the grand ringing longer than the upright. Thresholds are printed with the measurements so a retune is visible.
+- The app: the two sounds are in SOUND_ORDER in the KEYS family (F6, now 9 sounds); `FAMILY_AT` and the
+  `OLS_SOUND_COUNT` check follow (65 -> 67).
+
 ## 26 November 2026 — MOOD per track, FX held aligns the tracks, a sound taken in green; BLEEP +20 %, METAL -10 %
 
 - MACRO is now MOOD, and each track has its own (ENERGY, SPACE, TENSION, DENSITY: the Live core keeps them per

@@ -80,7 +80,7 @@ static const uint8_t SOUND_ORDER[OLS_SOUND_COUNT] = {
     VA_PRESET_LEAD, VA_PRESET_GOA_LEAD, VA_PRESET_HOOVER, VA_PRESET_ARP, VA_PRESET_SAX, VA_PRESET_BRASS,
     VA_PRESET_BAGPIPE, VA_PRESET_INIT,
     VA_PRESET_STAB, VA_PRESET_DEEP_STAB, VA_PRESET_DUB_CHORD, VA_PRESET_POLY, VA_PRESET_ORGAN, VA_PRESET_VKEYS,
-    VA_PRESET_LUTE,
+    VA_PRESET_LUTE, VA_PRESET_PIANO, VA_PRESET_GRAND,
     VA_PRESET_PAD, VA_PRESET_STRINGS, VA_PRESET_DEEP_PAD, VA_PRESET_STRINGS70, VA_PRESET_CHOIR, VA_PRESET_SWEEP,
     VA_PRESET_FLUTE, VA_PRESET_WHALE,
     VA_PRESET_RISER, VA_PRESET_DOWNLIFTER, VA_PRESET_NOISE, VA_PRESET_ZAP, VA_PRESET_LASER, VA_PRESET_DUB_SIREN,
@@ -92,9 +92,9 @@ static const uint8_t SOUND_ORDER[OLS_SOUND_COUNT] = {
  * metal, drops), F5 lead (and INIT), F6 keys (stabs, chords, organ, keys), F7 soft (pads, strings, choir), F8 FX
  * (transitions, zaps, weather), F9 dark (drones, rumbles, creaks, the harsh ones); the USER sounds last ("US"). 9 sounds
  * a family at most. OCT- / OCT+ while a sound is chosen jump between them. */
-static const uint8_t FAMILY_AT[] = { 0, 6, 14, 19, 26, 34, 41, 49, 58 };
+static const uint8_t FAMILY_AT[] = { 0, 6, 14, 19, 26, 34, 43, 51, 60 };
 #define FAMILIES 10                             /* 9 factory families, then USER */
-typedef char sound_order_complete[(OLS_SOUND_COUNT == 65) ? 1 : -1];   /* a sound added: put it in SOUND_ORDER */
+typedef char sound_order_complete[(OLS_SOUND_COUNT == 67) ? 1 : -1];   /* a sound added: put it in SOUND_ORDER */
 
 static engine_va_t lv PLAT_POOL;               /* the live voice: a VA engine without delay (the RAM goes to the loops);
                                                 * it renders into the Live Core's chunk buffers, free once it has rendered */
